@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc" aria-label="Calculator">
+    <div class="screen" aria-live="polite">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </div>
+    <div class="keys">
+      <button data-key="Escape" class="key clear">AC</button>
+      <button data-key="Backspace" class="key fn" aria-label="Delete">DEL</button>
+      <button data-key="%" class="key fn">%</button>
+      <button data-key="/" class="key op" aria-label="Divide">÷</button>
+
+      <button data-key="7" class="key">7</button>
+      <button data-key="8" class="key">8</button>
+      <button data-key="9" class="key">9</button>
+      <button data-key="*" class="key op" aria-label="Multiply">×</button>
+
+      <button data-key="4" class="key">4</button>
+      <button data-key="5" class="key">5</button>
+      <button data-key="6" class="key">6</button>
+      <button data-key="-" class="key op" aria-label="Subtract">−</button>
+
+      <button data-key="1" class="key">1</button>
+      <button data-key="2" class="key">2</button>
+      <button data-key="3" class="key">3</button>
+      <button data-key="+" class="key op" aria-label="Add">+</button>
+
+      <button data-key="0" class="key zero">0</button>
+      <button data-key="." class="key">.</button>
+      <button data-key="Enter" class="key equals" aria-label="Equals">=</button>
+    </div>
+    <p class="hint">Keyboard works too: digits, + − * /, Enter, Backspace, Esc</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

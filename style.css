@@ -1,0 +1,53 @@
+:root {
+  --page: #e9eef2;
+  --body: #223a5c;
+  --key: #2e4a72;
+  --key-hover: #3a5a8a;
+  --lcd: #cddcb8;
+  --lcd-ink: #1b2a1a;
+  --amber: #f0a93b;
+  --coral: #e4572e;
+  --teal: #19a7a0;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  font-family: "Sora", system-ui, sans-serif; color: #fff;
+  background-color: var(--page);
+  background-image:
+    linear-gradient(#d5dde4 1px, transparent 1px),
+    linear-gradient(90deg, #d5dde4 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.calc {
+  width: min(360px, 100%); padding: 22px; border-radius: 28px;
+  background: var(--body);
+  box-shadow: 0 30px 60px -20px rgba(34, 58, 92, .55), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.screen {
+  min-height: 118px; padding: 14px 18px; border-radius: 14px; margin-bottom: 20px;
+  background: var(--lcd); color: var(--lcd-ink);
+  font-family: "Share Tech Mono", monospace; text-align: right;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.25);
+}
+.expression { min-height: 22px; font-size: 1.05rem; opacity: .65; overflow-x: auto; white-space: nowrap; }
+.result { font-size: 2.6rem; line-height: 1.1; overflow-x: auto; white-space: nowrap; }
+.result.error { font-size: 1.2rem; color: #8a1c0a; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.key {
+  height: 62px; border: 0; border-radius: 16px; cursor: pointer;
+  font: 500 1.25rem "Sora", sans-serif; color: #fff; background: var(--key);
+  box-shadow: 0 4px 0 rgba(0,0,0,.28);
+  transition: transform .08s, box-shadow .08s, background .15s;
+}
+.key:hover { background: var(--key-hover); }
+.key:active, .key.pressed { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+.key:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.key.fn { background: #4d6890; font-size: 1rem; }
+.key.op { background: var(--amber); color: #3a2500; font-size: 1.5rem; }
+.key.clear { background: var(--coral); }
+.key.equals { background: var(--teal); font-size: 1.5rem; }
+.key.zero { grid-column: span 2; }
+.hint { margin-top: 18px; text-align: center; font-size: .72rem; color: #9fb3cf; }
+@media (prefers-reduced-motion: reduce) { .key { transition: none; } }
